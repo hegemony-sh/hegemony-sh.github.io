@@ -473,7 +473,7 @@ if (existsSync(spec)) {
   <body>
     <!-- spec-url is the filtered contract, so ReDoc's download button serves
          exactly what the page shows. -->
-    <redoc spec-url="/api/openapi.json"></redoc>
+    <redoc spec-url="/api/openapi.json" disable-telemetry="true"></redoc>
     <script type="module" src="/api/redoc.standalone.js"></script>
   </body>
 </html>

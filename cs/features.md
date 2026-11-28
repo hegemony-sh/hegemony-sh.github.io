@@ -56,7 +56,7 @@ description: Co Hegemony umí už dnes a kam směřuje.
 <div class="features-grid">
 <FeatureCard icon="shield" title="SSO a role">Přihlášení přes Keycloak. Šest rolí odděluje tvorbu, spouštění, schvalování a audit. Citlivé akce vyžadují nové přihlášení.</FeatureCard>
 <FeatureCard icon="users" title="Organizace">Na jedné instalaci oddělíte více týmů nebo zákazníků. Každá organizace má vlastní workflow, zařízení a hesla. Workflow lze mezi organizacemi kopírovat.</FeatureCard>
-<FeatureCard icon="key" title="Hesla a citlivé údaje v trezoru">V databázi jsou jen odkazy na ně. Použijete přibalený OpenBao, HashiCorp Vault nebo 1Password. Ve výstupu kroků jsou hesla i další citlivé údaje skryté.</FeatureCard>
+<FeatureCard icon="key" title="Hesla a citlivé údaje v trezoru">V databázi jsou jen odkazy na ně. Použijete přibalený OpenBao nebo HashiCorp Vault, nebo 1Password s volitelným pluginem. Ve výstupu kroků jsou hodnoty tajných údajů maskované.</FeatureCard>
 <FeatureCard icon="lock" title="Důvěryhodné SSH klíče a certifikáty">Každá organizace si spravuje SSH klíče hostů a interní certifikační autority, kterým důvěřuje.</FeatureCard>
 <FeatureCard icon="code" title="API tokeny">Tokeny, přes které skripty a další nástroje volají API.</FeatureCard>
 </div>
@@ -66,10 +66,10 @@ description: Co Hegemony umí už dnes a kam směřuje.
 <figure class="shot shot--feature"><a href="/screenshots/inventory.webp"><img src="/screenshots/inventory.webp" alt="Inventář zařízení z lokálního zdroje a z Gitu" width="2400" height="1062" loading="lazy" decoding="async"></a></figure>
 
 <div class="features-grid">
-<FeatureCard icon="server" title="Inventář">Zařízení a lokality spravujete přímo v Hegemony, nebo je načtete z NetBoxu či z Git repozitáře. Cílová zařízení vyberete ručně nebo dotazem.</FeatureCard>
+<FeatureCard icon="server" title="Inventář">Zařízení a lokality spravujete přímo v Hegemony, nebo je načtete z NetBoxu či z Git repozitáře pomocí volitelných pluginů inventáře. Cílová zařízení vyberete ručně nebo dotazem.</FeatureCard>
 <FeatureCard icon="download" title="Git">Workflow i jejich přílohy můžete mít v Git repozitářích a synchronizovat je přes push a pull.</FeatureCard>
 <FeatureCard icon="exchange" title="Import a export konfigurace">Konfiguraci platformy exportujete a importujete jako YAML a podle plánu ji zálohujete do Gitu.</FeatureCard>
-<FeatureCard icon="bell" title="Notifikace">E-mail, Slack, Microsoft Teams, Webex, Discord, Telegram, Pushover a odchozí webhooky.</FeatureCard>
+<FeatureCard icon="bell" title="Notifikace">E-mail, odchozí webhooky a přes Shoutrrr URL také Slack, Microsoft Teams, Discord, Telegram, Pushover a další. Volitelné pluginy přidávají hotové předvolby, například Webex.</FeatureCard>
 <FeatureCard icon="storage" title="Úložiště souborů">Velké soubory uložíte do úložiště kompatibilního s S3.</FeatureCard>
 <FeatureCard icon="zap" title="Pluginy">Kroky, zdroje inventáře, notifikační kanály i trezory pro hesla a citlivé údaje jsou pluginy. Můžete si přidat vlastní.</FeatureCard>
 </div>
@@ -84,7 +84,7 @@ description: Co Hegemony umí už dnes a kam směřuje.
 <FeatureCard planned icon="monitor" title="Windows podpora">Vestavěná podpora WinRM (Windows Remote Management) pro spouštění příkazů na Windows zařízeních.</FeatureCard>
 <FeatureCard planned icon="key" title="Krátkodobé přihlašovací údaje">Přihlašovací údaje vydané jen pro jeden běh, například krátkodobé SSH certifikáty a jednorázová hesla.</FeatureCard>
 <FeatureCard planned icon="message" title="Schvalování z jiných nástrojů">Čekající běh schválíte nebo zamítnete přímo ze ServiceNow, Jiry nebo chatu.</FeatureCard>
-<FeatureCard planned icon="chart" title="Další kontroly">Kontrola SNMP a další kontroly konektivity, například TLS handshake, SSH banner a NETCONF.</FeatureCard>
+<FeatureCard planned icon="chart" title="Další kontroly">Další kontroly pro monitory konektivity, například TLS handshake, SSH banner a NETCONF.</FeatureCard>
 <FeatureCard planned icon="layers" title="Workery v oddělených síťových zónách">Kroky poběží na workerech v oddělené síťové zóně, třeba v DMZ. Worker se k platformě připojuje sám, takže platforma do zóny nepotřebuje žádné příchozí spojení.</FeatureCard>
 <FeatureCard planned icon="storage" title="VM šablony pro vCenter">VM šablony pro VMware sestavíte ve workflow, uložíte v Hegemony a vCenter si je bude odebírat jako Content Library.</FeatureCard>
 </div>

@@ -1,0 +1,6 @@
+Contact: https://github.com/hegemony-sh/hegemony/security/advisories/new
+Contact: mailto:security@hegemony.sh
+Expires: 2027-11-28T00:00:00.000Z
+Preferred-Languages: en, cs
+Policy: https://github.com/hegemony-sh/hegemony/blob/main/SECURITY.md
+Canonical: https://hegemony.sh/.well-known/security.txt
