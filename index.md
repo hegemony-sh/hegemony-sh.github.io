@@ -30,13 +30,13 @@ features:
     details: Reliable, resumable, fault-tolerant runs powered by Temporal. Long-running operations survive restarts and resume exactly where they left off.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
     title: Real-time Observability
-    details: Server-Sent Events stream live, step-by-step progress to the UI, backed by a persistent audit trail for compliance and debugging.
+    details: Server-Sent Events stream live, step-by-step progress to the UI, backed by a persistent audit trail for review and debugging.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
     title: Run Anything in Containers
     details: Execute arbitrary tooling in isolated containers via container.run steps — mount workflow attachments without bespoke handlers.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>'
     title: Pluggable Inventory
-    details: Target devices from the built-in inventory or external sources such as NetBox via pluggable inventory providers.
+    details: Target devices from the built-in inventory, or add inventory provider plugins for external sources such as NetBox.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>'
     title: Git-backed Workflow Definitions
     details: Version workflow definitions per repository — push, pull, or continuously sync individual workflows and their attachments with Git.
@@ -53,7 +53,7 @@ features:
     details: Enterprise authentication via Keycloak OIDC with centralized, role-based access control (admin, editor, operator, auditor, viewer, approver). Editors build workflows, operators run them.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>'
     title: Secrets Management
-    details: Pluggable secret backends, with OpenBao bundled. Only references are stored — secret values never touch the database.
+    details: Pluggable secret backends, with OpenBao bundled. The database stores only references to secrets, not their values.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
     title: Notifications &amp; Webhooks
     details: Event-driven notifications and webhooks integrate Hegemony with your existing alerting and automation pipelines.

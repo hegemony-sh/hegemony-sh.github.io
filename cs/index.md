@@ -29,13 +29,13 @@ features:
     details: Spolehlivé, obnovitelné a odolné běhy na Temporal. I dlouhotrvající operace přežijí restart a navážou přesně tam, kde skončily.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
     title: Přehled v reálném čase
-    details: Pomocí Server-Sent Events se do rozhraní přenáší průběh krok za krokem a vše doplňuje trvalá auditní stopa pro dohledatelnost i ladění.
+    details: Pomocí Server-Sent Events se do rozhraní přenáší průběh krok za krokem a vše doplňuje trvalá auditní stopa pro kontrolu i ladění.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
     title: Spouštějte cokoli v kontejnerech
     details: Libovolné nástroje můžete spouštět v izolovaných kontejnerech pomocí kroků container.run — s připojenými přílohami workflow, bez psaní vlastních handlerů.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>'
     title: Rozšiřitelný inventář
-    details: Cílová zařízení můžete brát z lokálního inventáře i z externích systémů, jako je NetBox, pomocí rozšiřitelných zdrojů inventáře.
+    details: Cílová zařízení můžete brát z lokálního inventáře, nebo doinstalovat pluginy zdrojů inventáře pro externí systémy, jako je NetBox.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>'
     title: Workflow v Gitu
     details: Definice workflow můžete verzovat v Git repozitářích — jednotlivá workflow i jejich přílohy lze pushovat, pullovat nebo průběžně synchronizovat.
@@ -50,7 +50,7 @@ features:
     details: Podnikové přihlášení přes Keycloak OIDC a centralizované řízení přístupu podle rolí (admin, editor, operator, auditor, viewer, approver). Editoři workflow vytvářejí, operátoři je spouštějí.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>'
     title: Správa hesel a citlivých údajů
-    details: Podpora různých trezorů pro hesla a citlivé údaje, s přibaleným OpenBao. Do databáze se ukládají jen odkazy — samotné hodnoty se do ní nikdy nezapisují.
+    details: Podpora různých trezorů pro hesla a citlivé údaje, s přibaleným OpenBao. Databáze uchovává jen odkazy na tajné údaje, ne jejich hodnoty.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
     title: Notifikace a webhooky
     details: Událostmi řízené notifikace a webhooky propojí Hegemony s vašimi stávajícími nástroji pro alerting i automatizaci.
