@@ -101,11 +101,10 @@ release, verifies it against the release's `SHA256SUMS`, and publishes it at
 `/install.sh` (and `/install`) — the installer is never committed to this repo.
 A daily scheduled run keeps the published copy current.
 
-While the Hegemony repositories are private (pre-launch), that release
-download is unavailable anonymously: set the repository variable
-`INSTALLER_PUBLISH=off` so deploys skip the installer step, and expect
-platform-repo links on the published site to 404 for anonymous visitors.
-Delete the variable at launch to resume publishing `/install.sh`.
+If that download cannot work (no usable hegemony-demo release), every deploy
+fails at that step. Setting the repository variable `INSTALLER_PUBLISH=off`
+skips it, so the site deploys without `/install.sh`; delete the variable to
+publish the installer again.
 
 Brand assets in `public/brand/` are sourced from the Hegemony application
 (`apps/ui/public/brand`).
