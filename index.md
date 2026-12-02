@@ -85,12 +85,6 @@ Hegemony is for: changes that need a second pair of eyes, long runs that
 survive a restart, many customers on one platform, OpenTofu with approvals,
 and Ansible backups into Git:
 
-<!-- TEMPORARY pre-launch note: delete this paragraph when the repositories
-go public and INSTALLER_PUBLISH is switched back on. -->
-<p class="demo-note">Pre-launch note: the installer is not published yet and
-the repositories stay private until launch, so the command below does not
-work yet. It goes live with the public launch.</p>
-
 ```sh
 curl -fsSL https://hegemony.sh/install.sh | sh
 ```

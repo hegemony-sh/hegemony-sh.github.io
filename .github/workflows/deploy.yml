@@ -127,14 +127,11 @@ jobs:
       # release's SHA256SUMS before it enters the Pages artifact. Must run
       # after `npm run verify` because `vitepress build` cleans dist.
       #
-      # Until hegemony-demo has published its first usable release, and while
-      # the repositories are private, this anonymous release download returns
-      # 404, which would fail every push, scheduled, and manual deploy at this
-      # step. The public `curl | sh` installer cannot work before then anyway,
-      # so it is dormant: set the repository variable INSTALLER_PUBLISH=off to
-      # skip this step and let the site deploy without /install.sh. Turn it
-      # back on by deleting the variable once that release exists and is
-      # public - the fetch below is unchanged and takes over again.
+      # Without a usable hegemony-demo release this download returns 404,
+      # which fails every push, scheduled, and manual deploy at this step.
+      # The repository variable INSTALLER_PUBLISH=off skips it, so the site
+      # deploys without /install.sh; deleting the variable publishes the
+      # installer again.
       - name: Fetch and verify demo installer
         if: vars.INSTALLER_PUBLISH != 'off'
         run: |

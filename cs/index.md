@@ -82,12 +82,6 @@ Hegemony slouží: změny, které potřebují druhý pár očí, dlouhé běhy, 
 přežijí restart, mnoho zákazníků na jedné platformě, OpenTofu se schvalováním
 a zálohy přes Ansible do Gitu:
 
-<!-- DOČASNÁ poznámka před spuštěním: tento odstavec smažte, až budou
-repozitáře veřejné a INSTALLER_PUBLISH znovu zapnutý. -->
-<p class="demo-note">Poznámka před spuštěním: instalátor zatím není
-publikovaný a repozitáře jsou do veřejného spuštění soukromé, takže příkaz
-níže zatím nefunguje. Zprovozníme ho při veřejném spuštění projektu.</p>
-
 ```sh
 curl -fsSL https://hegemony.sh/install.sh | sh
 ```
