@@ -103,6 +103,12 @@ test.describe("Website smoke @smoke", () => {
       JSON.stringify({ version: 2, width: 80, height: 24, title: "Hegemony demo installation" }),
       JSON.stringify([0.1, "o", "$ curl -fsSL https://hegemony.sh/install.sh | sh\r\n"]),
       JSON.stringify([0.5, "o", "Hegemony demo installer\r\n"]),
+      // Long waits (each cut to 2 s on the player's timeline) put the question
+      // at 6.5 s, after the fallback cover at 3 s.
+      JSON.stringify([20.5, "o", "[1/12] Checking this machine ...\r\n"]),
+      JSON.stringify([40.5, "o", "The plan\r\n"]),
+      JSON.stringify([60.5, "o", "Go ahead? [Y/n] "]),
+      JSON.stringify([61.5, "o", "y\r\n[2/12] Getting the demo\r\n"]),
     ].join("\n");
     await page.route("**/install.cast", (route) =>
       route.fulfill({ status: 200, contentType: "application/x-asciicast", body: cast }),
@@ -112,6 +118,9 @@ test.describe("Website smoke @smoke", () => {
     const recording = page.getByRole("figure", { name: "Terminal recording of the demo install" });
     await expect(recording).toBeVisible();
     await expect(recording.locator(".ap-player")).toBeVisible();
+    // Before playback the cover shows the plan's question, not what follows.
+    await expect(recording.locator(".ap-player")).toContainText("Go ahead? [Y/n]");
+    await expect(recording.locator(".ap-player")).not.toContainText("[2/12]");
     await expect(
       recording.getByText("A real install, recorded by the demo's release check."),
     ).toBeVisible();

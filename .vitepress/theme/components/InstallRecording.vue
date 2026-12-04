@@ -27,6 +27,34 @@ const host = ref<HTMLElement | null>(null);
 const ready = ref(false);
 let player: Player | undefined;
 
+// Long waits are cut to this many seconds, on the player's timeline too.
+const IDLE_TIME_LIMIT = 2;
+// The cover before playback: the plan with its "Go ahead?" question, the
+// moment that shows what the installer will do. It comes at a different time
+// in every recording, so find it; without it, a moment into the typing.
+const POSTER_TEXT = "Go ahead?";
+const FALLBACK_POSTER = "npt:0:3";
+
+/** The player-timeline moment the recording first prints POSTER_TEXT. */
+function posterFor(cast: string): string {
+  let at = 0;
+  let previous = 0;
+  for (const line of cast.split("\n").slice(1)) {
+    let event: unknown;
+    try {
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(event) || typeof event[0] !== "number") continue;
+    const [time, type, data] = event as [number, string, string];
+    at += Math.min(time - previous, IDLE_TIME_LIMIT);
+    previous = time;
+    if (type === "o" && data.includes(POSTER_TEXT)) return `npt:${(at + 0.05).toFixed(2)}`;
+  }
+  return FALLBACK_POSTER;
+}
+
 const czech = computed(() => route.path.startsWith("/cs/"));
 const label = computed(() =>
   czech.value ? "Záznam instalace dema v terminálu" : "Terminal recording of the demo install",
@@ -56,9 +84,9 @@ onMounted(async () => {
   if (!host.value) return;
   player = create({ data: text }, host.value, {
     fit: "width",
-    idleTimeLimit: 2,
+    idleTimeLimit: IDLE_TIME_LIMIT,
     speed: 2,
-    poster: "npt:0:3",
+    poster: posterFor(text),
   });
   ready.value = true;
 });
