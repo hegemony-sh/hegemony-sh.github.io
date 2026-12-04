@@ -95,6 +95,37 @@ test.describe("Website smoke @smoke", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("the demo install recording plays under the install command when it is published", async ({
+    page,
+  }) => {
+    // The deploy serves /install.cast from hegemony-demo's E2E run; mock it.
+    const cast = [
+      JSON.stringify({ version: 2, width: 80, height: 24, title: "Hegemony demo installation" }),
+      JSON.stringify([0.1, "o", "$ curl -fsSL https://hegemony.sh/install.sh | sh\r\n"]),
+      JSON.stringify([0.5, "o", "Hegemony demo installer\r\n"]),
+    ].join("\n");
+    await page.route("**/install.cast", (route) =>
+      route.fulfill({ status: 200, contentType: "application/x-asciicast", body: cast }),
+    );
+    await page.goto("/");
+
+    const recording = page.getByRole("figure", { name: "Terminal recording of the demo install" });
+    await expect(recording).toBeVisible();
+    await expect(recording.locator(".ap-player")).toBeVisible();
+    await expect(
+      recording.getByText("A real install, recorded by the demo's release check."),
+    ).toBeVisible();
+  });
+
+  test("without a published recording the home page shows no player", async ({ page }) => {
+    await page.route("**/install.cast", (route) => route.fulfill({ status: 404, body: "" }));
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { name: "Run the full demo locally" })).toBeVisible();
+    await expect(page.locator(".install-recording")).toBeHidden();
+    await expect(page.locator(".ap-player")).toHaveCount(0);
+  });
+
   test("stored Czech preference redirects the visitor to the Czech locale", async ({ page }) => {
     await page.addInitScript((storageKey) => {
       window.localStorage.setItem(storageKey, "cs");

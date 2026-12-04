@@ -89,6 +89,8 @@ and Ansible backups into Git:
 curl -fsSL https://hegemony.sh/install.sh | sh
 ```
 
+<InstallRecording />
+
 The installer fetches the platform and the demo, checks the result and
 prints where to log in: Hegemony runs at `http://localhost:8080`. You need
 Linux (or macOS with Docker Desktop, or WSL 2 on Windows), Docker with the

@@ -86,6 +86,8 @@ a zálohy přes Ansible do Gitu:
 curl -fsSL https://hegemony.sh/install.sh | sh
 ```
 
+<InstallRecording />
+
 Instalátor stáhne platformu a demo, zkontroluje výsledek a vypíše, kde se
 přihlásit: Hegemony běží na `http://localhost:8080`. Budete potřebovat Linux
 (nebo macOS s Docker Desktop, případně WSL 2 ve Windows), Docker s pluginem

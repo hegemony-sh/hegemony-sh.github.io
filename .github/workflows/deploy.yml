@@ -146,6 +146,39 @@ jobs:
           sh -n install.sh
           cp install.sh install
 
+      # The home page plays a terminal recording of the demo install under
+      # the install command (InstallRecording.vue). hegemony-demo's E2E
+      # workflow records the published installer in a passing run and keeps
+      # it as the `install-cast` artifact for 90 days; serve the newest one
+      # at /install.cast. GitHub serves artifacts only to a signed-in caller,
+      # even from a public repository, but any token will do there: this
+      # workflow's own github.token, no extra secret. Any problem
+      # here is a warning, not a failed deploy: without /install.cast the
+      # home page shows no player. Must run after `npm run verify` because
+      # `vitepress build` cleans dist.
+      - name: Fetch the demo install recording
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEMO_REPO: hegemony-sh/hegemony-demo
+        run: |
+          set -uo pipefail
+          skip() {
+            echo "::warning::$1 The home page shows no install recording."
+            rm -f .vitepress/dist/install.cast
+            exit 0
+          }
+          id=$(gh api "repos/$DEMO_REPO/actions/artifacts?name=install-cast&per_page=1" \
+            --jq '[.artifacts[] | select(.expired | not)][0].id // empty') \
+            || skip "Could not list the artifacts of $DEMO_REPO."
+          [ -n "$id" ] || skip "$DEMO_REPO has no install-cast artifact (run its E2E workflow with release_tag)."
+          gh api "repos/$DEMO_REPO/actions/artifacts/$id/zip" >"$RUNNER_TEMP/install-cast.zip" \
+            || skip "Could not download the install-cast artifact $id."
+          unzip -p "$RUNNER_TEMP/install-cast.zip" install.cast >.vitepress/dist/install.cast \
+            || skip "The install-cast artifact $id holds no install.cast."
+          node scripts/check-cast.mjs .vitepress/dist/install.cast \
+            || skip "The install-cast artifact $id is not a playable recording."
+
       - name: Setup Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
