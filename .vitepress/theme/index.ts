@@ -3,6 +3,7 @@ import DefaultTheme from "vitepress/theme";
 import { h } from "vue";
 import FeatureCard from "./components/FeatureCard.vue";
 import ImageLightbox from "./components/ImageLightbox.vue";
+import InstallRecording from "./components/InstallRecording.vue";
 import LegalLinks from "./components/LegalLinks.vue";
 import LocalizedNotFound from "./components/LocalizedNotFound.vue";
 import PreferredLanguageBanner from "./components/PreferredLanguageBanner.vue";
@@ -13,6 +14,8 @@ export default {
   enhanceApp({ app }) {
     // Used by the features pages (features.md, cs/features.md).
     app.component("FeatureCard", FeatureCard);
+    // The demo install recording under the install command (index.md, cs/index.md).
+    app.component("InstallRecording", InstallRecording);
   },
   Layout: () => {
     return h(DefaultTheme.Layout, null, {

@@ -250,6 +250,22 @@
   font-size: 0.9rem;
 }
 
+/* The demo install recording (InstallRecording.vue) under the install command. */
+.install-recording {
+  margin: 16px 0;
+}
+
+.install-recording .ap-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.install-recording figcaption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 0.85rem;
+}
+
 .locale-prompt {
   position: fixed;
   right: 20px;
