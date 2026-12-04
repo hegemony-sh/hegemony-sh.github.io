@@ -107,4 +107,28 @@ test.describe("Website smoke @smoke", () => {
     await expect(page.getByText("Deterministické workflow pro infrastrukturu")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Spusťte si celé demo lokálně" })).toBeVisible();
   });
+
+  test("footer links lead to the imprint and privacy pages in both languages", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Imprint" }).click();
+    await expect(page.getByRole("heading", { name: "Imprint", level: 1 })).toBeVisible();
+    await expect(page.getByText("Company ID (IČO): 04493982")).toBeVisible();
+
+    await page.goto("/");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+    await expect(page.getByRole("heading", { name: "Privacy Policy", level: 1 })).toBeVisible();
+
+    await page.goto("/cs/");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Provozovatel webu" }).click();
+    await expect(page.getByRole("heading", { name: "Provozovatel webu", level: 1 })).toBeVisible();
+
+    await page.goto("/cs/");
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Ochrana osobních údajů" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Ochrana osobních údajů", level: 1 }),
+    ).toBeVisible();
+  });
 });
