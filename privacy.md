@@ -14,7 +14,8 @@ The controller of your personal data under the General Data Protection
 Regulation (GDPR) is:
 
 **Rexonix s.r.o.**, Pod višňovkou 1661/35, Krč, 140 00 Praha, Czech Republic,
-Company ID (IČO): 04493982.
+Company ID (IČO): 04493982, registered in the Commercial Register kept by the
+Municipal Court in Prague, file C 248598.
 
 Contact: [contact@hegemony.sh](mailto:contact@hegemony.sh)
 

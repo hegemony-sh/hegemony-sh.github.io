@@ -14,7 +14,8 @@ Správcem osobních údajů podle obecného nařízení o ochraně osobních úd
 (GDPR) je:
 
 **Rexonix s.r.o.**, Pod višňovkou 1661/35, Krč, 140 00 Praha, Česká republika,
-IČO: 04493982.
+IČO: 04493982, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze,
+spisová značka C 248598.
 
 Kontakt: [contact@hegemony.sh](mailto:contact@hegemony.sh)
 

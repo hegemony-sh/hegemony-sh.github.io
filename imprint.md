@@ -11,7 +11,8 @@ Pod višňovkou 1661/35\
 Krč, 140 00 Praha\
 Czech Republic
 
-Company ID (IČO): 04493982
+Company ID (IČO): 04493982\
+Registered in the Commercial Register kept by the Municipal Court in Prague, file C 248598, since 19 October 2015
 
 Phone: [+420 605 205 116](tel:+420605205116)\
 Company email: [info@rexonix.cz](mailto:info@rexonix.cz)\
