@@ -150,7 +150,7 @@ jobs:
       # home page shows no player. Must run after `npm run verify` because
       # `vitepress build` cleans dist.
       - name: Fetch the demo install recording
-        if: github.event_name != 'pull_request'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           DEMO_REPO: hegemony-sh/hegemony-demo
