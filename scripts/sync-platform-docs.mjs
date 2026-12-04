@@ -448,6 +448,14 @@ if (existsSync(spec)) {
          dark too until ReDoc paints its own background in either mode. */
       html { background: #131313; }
       body { margin: 0; padding: 0; }
+      .legal-links {
+        padding: 16px 24px;
+        border-top: 1px solid #2e2e32;
+        background: #131313;
+        color: #98989f;
+        font: 13px/1.5 system-ui, sans-serif;
+      }
+      .legal-links a { color: inherit; }
       :root:has(.redoc.dark) {
         --bg-color: #131313;
         --bg-color-raised: #1a1a1a;
@@ -475,6 +483,11 @@ if (existsSync(spec)) {
          exactly what the page shows. -->
     <redoc spec-url="/api/openapi.json" disable-telemetry="true"></redoc>
     <script type="module" src="/api/redoc.standalone.js"></script>
+    <!-- ReDoc replaces the site layout, footer included: link the legal
+         pages here, outside ReDoc's own markup. -->
+    <footer class="legal-links">
+      <a href="/imprint">Imprint</a> · <a href="/privacy">Privacy</a>
+    </footer>
   </body>
 </html>
 `,

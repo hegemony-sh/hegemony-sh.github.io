@@ -130,5 +130,22 @@ test.describe("Website smoke @smoke", () => {
     await expect(
       page.getByRole("heading", { name: "Ochrana osobních údajů", level: 1 }),
     ).toBeVisible();
+
+    // Sidebar pages hide the footer; the links sit below the content there.
+    await page.goto("/docs/");
+    await page
+      .getByRole("navigation", { name: "Legal" })
+      .getByRole("link", { name: "Imprint" })
+      .click();
+    await expect(page.getByRole("heading", { name: "Imprint", level: 1 })).toBeVisible();
+
+    await page.goto("/cs/docs/");
+    await page
+      .getByRole("navigation", { name: "Právní informace" })
+      .getByRole("link", { name: "Ochrana osobních údajů" })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Ochrana osobních údajů", level: 1 }),
+    ).toBeVisible();
   });
 });

@@ -143,6 +143,9 @@ test("generated API reference renders the public contract @smoke", async ({ page
     await expect(page.getByText("Worker callbacks")).toHaveCount(0);
     // The site is dark by default, and so is the reference.
     await expect(page.locator(".redoc.dark").first()).toBeVisible();
+    await expect(
+      page.getByRole("contentinfo").getByRole("link", { name: "Imprint" }),
+    ).toHaveAttribute("href", "/imprint");
     expect(errors).toEqual([]);
   } finally {
     rmSync(root, { recursive: true, force: true });
