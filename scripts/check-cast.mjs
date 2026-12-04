@@ -34,8 +34,9 @@ try {
   fail("the first line is not a JSON header");
 }
 if (header.version !== 2) fail(`asciicast version ${header.version}, expected 2`);
-if (!Number.isInteger(header.width) || !Number.isInteger(header.height)) {
-  fail("the header has no terminal width and height");
+const isSize = (value) => Number.isInteger(value) && value > 0;
+if (!isSize(header.width) || !isSize(header.height)) {
+  fail("the header has no positive terminal width and height");
 }
 
 let last = 0;
