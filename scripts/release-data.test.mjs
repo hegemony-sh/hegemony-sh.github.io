@@ -428,4 +428,18 @@ describe("resolve-release.mjs end to end (offline)", () => {
     assert.equal(result.data.stable.tag, "v1.0.3");
     assert.match(result.outputs, /^channel=ref$/m);
   });
+
+  test("a PLUGINS_REPO_REF alone is a development build, not the stable release", () => {
+    const result = run(fixtures, { PLUGINS_REPO_REF: "main" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.data.docs.channel, "ref");
+    assert.equal(result.data.docs.version, "development build (step plugins main)");
+    assert.equal(result.data.docs.platform.ref, "v1.0.3");
+    assert.deepEqual(
+      { tag: result.data.docs.plugins.tag, ref: result.data.docs.plugins.ref },
+      { tag: null, ref: "main" },
+    );
+    assert.match(result.outputs, /^plugins_ref=main$/m);
+    assert.match(result.outputs, /^channel=ref$/m);
+  });
 });

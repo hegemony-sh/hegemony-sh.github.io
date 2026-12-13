@@ -45,12 +45,14 @@ const releasesLink = computed(() => (czech.value ? "/cs/docs/releases" : "/docs/
     </template>
     <template v-else>
       <span v-if="czech">
-        <strong>Vývojové sestavení</strong> z <code>{{ docs.platform.ref }}</code>: může popisovat
-        změny, které ještě nejsou ve vydání.
+        <strong>Vývojové sestavení</strong> z <code>{{ docs.platform.ref }}</code>, s pluginy kroků
+        <code>{{ docs.plugins.tag ?? docs.plugins.ref }}</code>: může popisovat změny, které ještě
+        nejsou ve vydání.
       </span>
       <span v-else>
-        <strong>Development build</strong> from <code>{{ docs.platform.ref }}</code>: it can
-        describe changes that are not in a release yet.
+        <strong>Development build</strong> from <code>{{ docs.platform.ref }}</code>, with step
+        plugins <code>{{ docs.plugins.tag ?? docs.plugins.ref }}</code>: it can describe changes
+        that are not in a release yet.
       </span>
     </template>
     <a :href="releasesLink">{{

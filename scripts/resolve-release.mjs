@@ -24,7 +24,8 @@
 //                       which ref they show, as a development build. The step
 //                       plugins follow that ref's .github/plugin-pins.json.
 // - PLUGINS_REPO        owner/name of the step-plugins repository.
-// - PLUGINS_REPO_REF    use this step-plugins ref instead of the pinned one.
+// - PLUGINS_REPO_REF    use this step-plugins ref instead of the pinned one, also
+//                       labelled as a development build.
 //
 // Outputs:
 // - .vitepress/generated/release.json (or --output): what the docs were built
@@ -286,7 +287,21 @@ async function main() {
       channel: "ref",
       version: `development build (${platformRefOverride})`,
       platform: { repo: platformRepo, ref: platformRefOverride, commit: null },
-      plugins: { repo: pluginsRepo, tag: pin?.ref ?? null, ref: pluginsRefOverride || pin.commit },
+      // An overridden plugins ref is not the pinned tag: name no tag.
+      plugins: {
+        repo: pluginsRepo,
+        tag: pluginsRefOverride ? null : (pin?.ref ?? null),
+        ref: pluginsRefOverride || pin.commit,
+      },
+    };
+  } else if (pluginsRefOverride) {
+    // The stable platform docs with other step plugins: a development
+    // build too, so no page calls these plugins the stable release's.
+    docs = {
+      channel: "ref",
+      version: `development build (step plugins ${pluginsRefOverride})`,
+      platform: { repo: platformRepo, ref: stable.tag_name, commit },
+      plugins: { repo: pluginsRepo, tag: null, ref: pluginsRefOverride },
     };
   } else {
     const pin = stepPluginsPin(manifest);
@@ -294,7 +309,7 @@ async function main() {
       channel: "stable",
       version,
       platform: { repo: platformRepo, ref: stable.tag_name, commit },
-      plugins: { repo: pluginsRepo, tag: pin.tag, ref: pluginsRefOverride || pin.commit },
+      plugins: { repo: pluginsRepo, tag: pin.tag, ref: pin.commit },
     };
   }
   if (pluginsRefOverride) {
