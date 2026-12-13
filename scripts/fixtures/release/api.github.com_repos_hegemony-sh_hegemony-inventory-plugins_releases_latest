@@ -1,0 +1,13 @@
+{
+ "tag_name": "v0.10.0",
+ "draft": false,
+ "prerelease": false,
+ "published_at": "2026-12-12T10:53:35Z",
+ "html_url": "https://github.com/hegemony-sh/hegemony-inventory-plugins/releases/tag/v0.10.0",
+ "assets": [
+  {
+   "name": "SHA256SUMS",
+   "browser_download_url": "https://github.com/hegemony-sh/hegemony-inventory-plugins/releases/download/v0.10.0/SHA256SUMS"
+  }
+ ]
+}

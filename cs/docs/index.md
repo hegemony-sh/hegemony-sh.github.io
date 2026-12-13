@@ -33,11 +33,22 @@ handlerů přímo z repozitáře pluginů.</span>
 
 </div>
 
+## Začněte zde
+
+- **[Vyberte si cestu](/cs/docs/getting-started)**: demo, vývojové prostředí,
+  vlastní zkušební instalace nebo produkční nasazení, a kde je popsaný každý
+  další krok: inventář, tajemství, první flow, aktualizace, zálohy, odstranění
+  a podpora.
+- **[Vydání](/cs/docs/releases)**: aktuální stabilní vydání, předběžná vydání
+  a odpovídající demo.
+- **[Kompatibilita](/cs/docs/compatibility)**: vydání pluginů a verze balíčků,
+  se kterými bylo každé stabilní vydání sestavené a otestované.
+
 ## Rychlý start
 
 Nejrychlejší způsob, jak si Hegemony vyzkoušet, je lokální demo. Jediný příkaz
 spustí platformu na vašem počítači vedle malé laboratoře se simulovanými
-routery a servery. Příkaz i požadavky najdete v části
+routery a servery. Příkaz, požadavky i předběžnou kontrolu najdete v části
 [Vyzkoušejte demo](/cs/#try-the-demo) na úvodní stránce.
 
 Webové rozhraní pak běží na `http://localhost:8080`. Přihlaste se jako `noc`
@@ -48,7 +59,7 @@ heslem, které vypíše instalátor.
 <div v-if="platformDocsSynced">
 
 - [Architektura a návrh systému (anglicky)](/docs/platform/architecture/overview)
-- [Přehled funkcí (anglicky)](/docs/platform/)
+- [Production Hardening (anglicky)](/docs/platform/deployment/production-hardening)
 
 </div>
 

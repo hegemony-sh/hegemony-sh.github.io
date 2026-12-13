@@ -26,6 +26,13 @@ const pluginSidebar: DefaultTheme.SidebarItem[] = existsSync(pluginSidebarPath)
   ? JSON.parse(readFileSync(pluginSidebarPath, "utf8"))
   : [];
 const pluginDocsSynced = pluginSidebar.length > 0;
+// The release data of scripts/resolve-release.mjs: the documented release,
+// the stable release, prereleases, the matching demo and the compatibility
+// data. Absent (null) when the resolver has not run.
+const releaseDataPath = fileURLToPath(new URL("./generated/release.json", import.meta.url));
+const releaseData: unknown = existsSync(releaseDataPath)
+  ? JSON.parse(readFileSync(releaseDataPath, "utf8"))
+  : null;
 
 const siteTitle = "Hegemony";
 const browserTitle = "Hegemony.sh";
@@ -82,6 +89,7 @@ export default withMermaid(
         __PLATFORM_DOCS_SYNCED__: JSON.stringify(platformDocsSynced),
         __API_REFERENCE_SYNCED__: JSON.stringify(apiReferenceSynced),
         __PLUGIN_DOCS_SYNCED__: JSON.stringify(pluginDocsSynced),
+        __RELEASE_DATA__: JSON.stringify(releaseData),
       },
     },
 
@@ -232,7 +240,12 @@ export default withMermaid(
             "/docs/": [
               {
                 text: "Getting Started",
-                items: [{ text: "Introduction", link: "/docs/" }],
+                items: [
+                  { text: "Introduction", link: "/docs/" },
+                  { text: "Choose your path", link: "/docs/getting-started" },
+                  { text: "Releases", link: "/docs/releases" },
+                  { text: "Compatibility", link: "/docs/compatibility" },
+                ],
               },
               ...(platformSidebar.length > 0
                 ? [
@@ -269,6 +282,11 @@ export default withMermaid(
         title: browserTitle,
         description: descriptionCs,
         themeConfig: {
+          outline: { label: "Na této stránce" },
+          docFooter: { prev: "Předchozí stránka", next: "Další stránka" },
+          returnToTopLabel: "Zpět nahoru",
+          sidebarMenuLabel: "Menu",
+          darkModeSwitchLabel: "Vzhled",
           nav: [
             { text: "Úvod", link: "/cs/" },
             { text: "Funkce", link: "/cs/features" },
@@ -282,7 +300,12 @@ export default withMermaid(
             "/cs/docs/": [
               {
                 text: "První kroky",
-                items: [{ text: "Úvod", link: "/cs/docs/" }],
+                items: [
+                  { text: "Úvod", link: "/cs/docs/" },
+                  { text: "Vyberte si cestu", link: "/cs/docs/getting-started" },
+                  { text: "Vydání", link: "/cs/docs/releases" },
+                  { text: "Kompatibilita", link: "/cs/docs/compatibility" },
+                ],
               },
               // The synced documentation sections are English-only; the
               // labels say so, and the links lead straight to the English

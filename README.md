@@ -24,14 +24,19 @@ npm run test:e2e:smoke # browser smoke tests for custom interactive behavior
 
 The platform documentation and the API reference are synced from a checkout
 of the [Hegemony](https://github.com/hegemony-sh/hegemony) repository at
-build time (deploys always do this; see `.github/workflows/deploy.yml`). A
-plain checkout of this repo builds and verifies without them — pages render
-links into the synced trees only when the artifacts exist. To preview or
-verify the full site locally, sync first:
+build time (deploys and pull requests always do this; see
+`.github/workflows/deploy.yml`). A plain checkout of this repo builds and
+verifies without them — pages render links into the synced trees only when
+the artifacts exist. To preview or verify the full site locally, sync first:
 
 ```bash
-node scripts/sync-platform-docs.mjs ../hegemony  # then docs:build / verify
+npm run release:resolve                          # writes .vitepress/generated/release.json
+node scripts/sync-platform-docs.mjs ../hegemony  # check out the resolved tag first
+node scripts/sync-plugin-docs.mjs ../hegemony-step-plugins
 ```
+
+`npm run test:unit` runs the release-resolution unit tests offline, against
+captured metadata in `scripts/fixtures/release/`.
 
 ## Quality tooling
 
@@ -94,6 +99,43 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which audits
 dependencies, runs quality checks, validates internal links, executes smoke E2E
 tests, and then publishes the site to GitHub Pages. The custom domain is
 configured via `public/CNAME`.
+
+### Which release the documentation follows
+
+The first step of every build, `scripts/resolve-release.mjs`, picks the
+documented release from the platform's GitHub releases:
+
+- The **latest stable release**: the highest plain `vX.Y.Z` tag that is
+  neither a draft nor a prerelease. A later patch of an older line does not
+  win by date.
+- Its `hegemony-release.json` manifest names the **step plugins release**
+  it pins; the plugin pages are synced from that commit. The API reference
+  comes from the same platform tag as the documentation.
+- The demo release with the same platform version (`v1.2.3` or
+  `v1.2.3+demo.N`) and its demo-inventory release.
+
+The build **fails** when there is no stable release or its manifest is
+missing or invalid; it never falls back to `main`. A demo that has not
+adopted the release yet is a warning. Each run's summary names the
+resolved revisions. The data also feeds `/docs/releases` and
+`/docs/compatibility`, and the banner on every documentation page.
+
+Overrides, for previews only: the repository variables (or environment
+variables, locally) `PLATFORM_REPO_REF` and `PLUGINS_REPO_REF` build from
+another revision, labelled as a development build on every page;
+`PLATFORM_REPO` and `PLUGINS_REPO` point at forks. Leave them unset for the
+public site.
+
+A new stable platform release redeploys the site at once when the platform's
+release workflow sends the `platform-release` repository dispatch (it needs
+the `WEBSITE_DISPATCH_TOKEN` secret there); the daily run catches it
+otherwise.
+
+A separate `/next/` channel for prereleases and `main` is not built: it
+would double the build and the link checks. Use the override variables on a
+fork or locally to preview unreleased documentation.
+
+### The installer
 
 The workflow also fetches the demo installer from the latest
 [hegemony-sh/hegemony-demo](https://github.com/hegemony-sh/hegemony-demo)

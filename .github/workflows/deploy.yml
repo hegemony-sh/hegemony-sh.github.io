@@ -7,9 +7,17 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Daily republish so a new hegemony-demo installer release
-    # propagates to https://hegemony.sh/install.sh within a day
+    # Daily republish so a new hegemony-demo installer release propagates to
+    # https://hegemony.sh/install.sh, and a new stable platform release to the
+    # documentation, within a day
     - cron: "17 6 * * *"
+  # Sent by the platform's release workflow (notify-website) when it publishes
+  # a release from main, so the documentation follows it at once. The payload
+  # is not read: the resolve step below decides from the platform's own
+  # releases, so a dispatch can only cause a rebuild, never choose what it
+  # shows.
+  repository_dispatch:
+    types: [platform-release]
   workflow_dispatch:
 
 # Allow GITHUB_TOKEN to deploy to Pages
@@ -42,56 +50,86 @@ jobs:
       # The platform documentation's source of truth lives in the platform
       # repository, changed atomically with code (Pillar 4 of its
       # documentation-system design record); the site pulls it at build time.
-      # The daily scheduled run above keeps the published docs at most a day
-      # behind the platform's default branch.
       #
-      # Deploy-only: pull request builds build the site without the platform
-      # docs, and the internal link check skips the synced trees when they
-      # are absent. The platform repository, hegemony-sh/hegemony (default
-      # branch main), is public, so the checkout needs no secret; the
-      # repository variables PLATFORM_REPO (owner/name) and PLATFORM_REPO_REF
-      # (branch) remain optional overrides.
+      # What it pulls is the current stable release, never a branch:
+      # scripts/resolve-release.mjs picks the newest platform release that is
+      # neither a draft nor a prerelease, reads the hegemony-release.json
+      # manifest that release attaches, and names the step-plugins commit that
+      # release pins. The documentation, the API reference and the plugin
+      # pages are then built from exactly those revisions, and the generated
+      # release data feeds the version banner and the release and
+      # compatibility pages. When the stable release, its manifest or its pin
+      # cannot be resolved, the step fails the run: nothing falls back to main.
       #
-      # --allow-missing-docs: turns a checkout without a docs/ tree into a
-      # clean skip - the site deploys without the platform section (pages
-      # render links into it only when the synced artifacts exist) instead of
-      # every push, scheduled, and manual deploy failing outright.
+      # Pull requests run it too (every repository read is public), so their
+      # verification covers the synced documentation as the deploy builds it.
+      #
+      # Repository variables, all optional: PLATFORM_REPO and PLUGINS_REPO
+      # (owner/name); PLATFORM_REPO_REF builds the docs from a named ref
+      # instead (the pages then say they are a development build of that
+      # ref); PLUGINS_REPO_REF overrides the pinned step-plugins revision.
+      - name: Resolve the documented release
+        id: release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PLATFORM_REPO: ${{ vars.PLATFORM_REPO }}
+          PLATFORM_REPO_REF: ${{ vars.PLATFORM_REPO_REF }}
+          PLUGINS_REPO: ${{ vars.PLUGINS_REPO }}
+          PLUGINS_REPO_REF: ${{ vars.PLUGINS_REPO_REF }}
+        run: node scripts/resolve-release.mjs
+
       - name: Checkout platform repository (documentation source)
-        if: github.event_name != 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ${{ vars.PLATFORM_REPO || 'hegemony-sh/hegemony' }}
-          # Same fallback as the sync step below, so the checked-out revision
-          # and the links the sync script generates always name the same ref.
-          ref: ${{ vars.PLATFORM_REPO_REF || 'main' }}
+          repository: ${{ steps.release.outputs.platform_repo }}
+          ref: ${{ steps.release.outputs.platform_ref }}
           path: .platform
           fetch-depth: 1
+          persist-credentials: false
 
+      # PLATFORM_REPO_REF here is the resolved ref (the stable tag), so the
+      # links the sync writes into the pages and the API reference name the
+      # same revision the checkout above holds.
       - name: Sync platform documentation and API reference
-        if: github.event_name != 'pull_request'
         env:
-          PLATFORM_REPO: ${{ vars.PLATFORM_REPO || 'hegemony-sh/hegemony' }}
-          PLATFORM_REPO_REF: ${{ vars.PLATFORM_REPO_REF || 'main' }}
-        run: node scripts/sync-platform-docs.mjs .platform --allow-missing-docs
+          PLATFORM_REPO: ${{ steps.release.outputs.platform_repo }}
+          PLATFORM_REPO_REF: ${{ steps.release.outputs.platform_ref }}
+        run: node scripts/sync-platform-docs.mjs .platform
 
       # Plugin documentation is owned by the step-plugin repository: every
       # wheel ships one page per handler, and the site publishes those pages
-      # straight from that repository (scripts/sync-plugin-docs.mjs), which
-      # is public, so the checkout needs no secret; --allow-missing keeps a
-      # deploy green when it has no plugin docs. Must run after the platform
-      # sync: it cross-links the synced step-handler reference page.
+      # from the commit the documented platform release pins. Must run after
+      # the platform sync: it cross-links the synced step-handler reference
+      # page.
       - name: Checkout step-plugins repository (plugin documentation source)
-        if: github.event_name != 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: ${{ vars.PLUGINS_REPO || 'hegemony-sh/hegemony-step-plugins' }}
-          ref: ${{ vars.PLUGINS_REPO_REF || '' }}
+          repository: ${{ steps.release.outputs.plugins_repo }}
+          ref: ${{ steps.release.outputs.plugins_ref }}
           path: .plugins
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Sync plugin documentation
-        if: github.event_name != 'pull_request'
-        run: node scripts/sync-plugin-docs.mjs .plugins --allow-missing
+        run: node scripts/sync-plugin-docs.mjs .plugins
+
+      - name: Summarize the documented release
+        env:
+          CHANNEL: ${{ steps.release.outputs.channel }}
+          DOCS_VERSION: ${{ steps.release.outputs.docs_version }}
+          PLATFORM: ${{ steps.release.outputs.platform_repo }}@${{ steps.release.outputs.platform_ref }}
+          PLUGINS: ${{ steps.release.outputs.plugins_repo }}@${{ steps.release.outputs.plugins_ref }}
+        run: |
+          {
+            echo "### Documented release"
+            echo ""
+            echo "| | |"
+            echo "| --- | --- |"
+            echo "| Channel | ${CHANNEL} |"
+            echo "| Version | ${DOCS_VERSION} |"
+            echo "| Platform docs and API reference | \`${PLATFORM}\` |"
+            echo "| Step-plugin docs | \`${PLUGINS}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Audit dependencies (moderate+ gate)
         run: npm run audit

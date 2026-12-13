@@ -11,14 +11,14 @@
 // Usage: node scripts/sync-platform-docs.mjs <path-to-platform-checkout> [--allow-missing-docs]
 //
 // --allow-missing-docs turns "the checkout has no docs/ tree" from an error
-// into a clean skip (used by the deploy workflow while the public platform
-// repository does not carry the documentation yet, so the rest of the site
-// still deploys - the pages that link into the synced trees render those
-// links only when the artifacts exist).
+// into a clean skip, for local previews of an old checkout. The deploy
+// workflow does not pass it: a stable release without documentation fails
+// the build.
 //
-// PLATFORM_REPO (owner/name) and PLATFORM_REPO_REF (branch) override where
-// rewritten out-of-docs links point, for as long as the platform repository
-// lives somewhere other than its public home. Links into a private
+// PLATFORM_REPO (owner/name) and PLATFORM_REPO_REF (the ref the checkout
+// holds; the deploy passes the stable release tag that
+// scripts/resolve-release.mjs chose) set where rewritten out-of-docs links
+// point, so they name the same revision as the pages. Links into a private
 // repository 404 for site visitors regardless of what they point at.
 //
 // What it produces (all build-time artifacts, none committed):
@@ -374,7 +374,8 @@ function publicContract(contract) {
  *   stay.
  * - Between releases the platform's default branch carries the placeholder
  *   version 0.0.0 (the real one is set at release). Name the build instead of
- *   showing a version that never existed.
+ *   showing a version that never existed. A release build names its release
+ *   and the tag it was built from.
  */
 function forWebsite(contract) {
   if (Array.isArray(contract.servers)) {
@@ -384,6 +385,17 @@ function forWebsite(contract) {
     if (contract.servers.length === 0) {
       delete contract.servers;
     }
+  }
+  if (isObject(contract.info) && contract.info.version !== "0.0.0" && contract.info.version) {
+    // A release build: say which release, so the reference and the
+    // documentation beside it are visibly the same version.
+    const note =
+      `> **Hegemony ${contract.info.version}.** This reference is built from \`${platformRef}\` ` +
+      `of the [platform repository](${repoUrl}), the same revision as the documentation on ` +
+      "this site. Your own instance serves the reference for its exact version.";
+    contract.info.description = contract.info.description
+      ? `${note}\n\n${contract.info.description}`
+      : note;
   }
   if (isObject(contract.info) && contract.info.version === "0.0.0") {
     contract.info.version = "development build";
