@@ -92,12 +92,43 @@ curl -fsSL https://hegemony.sh/install.sh | sh
 <InstallRecording />
 
 The installer fetches the platform and the demo, checks the result and
-prints where to log in: Hegemony runs at `http://localhost:8080`. You need
-Linux (or macOS with Docker Desktop, or WSL 2 on Windows), Docker with the
-Compose plugin 2.24 or newer, about 8 GiB of memory for Docker, 25 GiB of free
-disk, `git`, `curl` and `bash`; [go-task](https://taskfile.dev/) is optional. Lifecycle commands
-and the walkthrough are in
+prints where to log in: Hegemony runs at `http://localhost:8080`. It always
+installs the newest stable demo release and the platform release that demo
+pins, never a prerelease. Lifecycle commands, the walkthrough and
+uninstalling are in
 [hegemony-sh/hegemony-demo](https://github.com/hegemony-sh/hegemony-demo).
+
+### What you need
+
+- **An x86-64 machine**: Linux on x86-64, an Intel Mac with Docker Desktop,
+  or Windows with WSL 2 and Docker Desktop's WSL integration turned on for
+  your distribution. The images are built for x86-64 (amd64) only, so ARM64
+  machines, Apple Silicon Macs included, are not supported: the installer
+  stops on them.
+- **Docker with the Compose plugin 2.24 or newer.**
+- **Memory and disk for Docker**: at least 6 GiB of memory (8 GiB
+  recommended) and 15 GiB of free disk (25 GiB recommended; the images take
+  about 6 GB).
+- **Tools**: `git`, `curl` and `bash`; [go-task](https://taskfile.dev/) is
+  optional.
+- **Free ports on 127.0.0.1**: 8080, 8081, 8025, 9000, 3000 and 8182.
+
+Check a machine without installing anything:
+
+```sh
+curl -fsSL https://hegemony.sh/install.sh | sh -s -- --preflight
+```
+
+Or download the installer, read it and check it against the release
+checksums before you run it:
+
+```sh
+curl -fsSLO https://hegemony.sh/install.sh
+curl -fsSLO https://github.com/hegemony-sh/hegemony-demo/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS   # on macOS: shasum -a 256 -c SHA256SUMS
+sh install.sh --help
+sh install.sh
+```
 
 <p class="demo-note">The demo generates one password for all its users on
 your machine. It is for local evaluation only — never expose the stack to a

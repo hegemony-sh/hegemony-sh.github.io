@@ -89,12 +89,43 @@ curl -fsSL https://hegemony.sh/install.sh | sh
 <InstallRecording />
 
 Instalátor stáhne platformu a demo, zkontroluje výsledek a vypíše, kde se
-přihlásit: Hegemony běží na `http://localhost:8080`. Budete potřebovat Linux
-(nebo macOS s Docker Desktop, případně WSL 2 ve Windows), Docker s pluginem
-Compose 2.24 nebo novějším, asi 8 GiB paměti pro Docker, 25 GiB volného
-místa na disku, `git`, `curl` a `bash`; [go-task](https://taskfile.dev/) je volitelný. Příkazy pro správu a
-průvodce demem najdete v repozitáři
+přihlásit: Hegemony běží na `http://localhost:8080`. Instaluje vždy nejnovější
+stabilní vydání dema a vydání platformy, které toto demo připíná, nikdy
+předběžné vydání. Příkazy pro správu, průvodce demem i odinstalaci najdete
+v repozitáři
 [hegemony-sh/hegemony-demo](https://github.com/hegemony-sh/hegemony-demo).
+
+### Co budete potřebovat
+
+- **Počítač s architekturou x86-64**: Linux na x86-64, Mac s procesorem Intel
+  a Docker Desktop, nebo Windows s WSL 2 a v Docker Desktop zapnutou integrací
+  WSL pro vaši distribuci. Obrazy kontejnerů jsou sestavené jen pro x86-64
+  (amd64), takže počítače ARM64 včetně Maců s Apple Silicon nejsou
+  podporované: instalátor na nich skončí.
+- **Docker s pluginem Compose 2.24 nebo novějším.**
+- **Paměť a disk pro Docker**: alespoň 6 GiB paměti (doporučeno 8 GiB)
+  a 15 GiB volného místa na disku (doporučeno 25 GiB; obrazy zaberou asi
+  6 GB).
+- **Nástroje**: `git`, `curl` a `bash`; [go-task](https://taskfile.dev/) je
+  volitelný.
+- **Volné porty na 127.0.0.1**: 8080, 8081, 8025, 9000, 3000 a 8182.
+
+Počítač zkontrolujete, aniž byste cokoli instalovali:
+
+```sh
+curl -fsSL https://hegemony.sh/install.sh | sh -s -- --preflight
+```
+
+Nebo si instalátor stáhněte, přečtěte a před spuštěním ověřte proti
+kontrolním součtům vydání:
+
+```sh
+curl -fsSLO https://hegemony.sh/install.sh
+curl -fsSLO https://github.com/hegemony-sh/hegemony-demo/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS   # v macOS: shasum -a 256 -c SHA256SUMS
+sh install.sh --help
+sh install.sh
+```
 
 <p class="demo-note">Demo vygeneruje na vašem počítači jedno heslo pro
 všechny své uživatele. Je určené jen pro lokální vyzkoušení — stack nikdy
