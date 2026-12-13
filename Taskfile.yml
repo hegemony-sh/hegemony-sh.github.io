@@ -83,6 +83,18 @@ tasks:
     cmds:
       - npm run typecheck:e2e
 
+  site:test:unit:
+    desc: Run the unit tests of the release resolution scripts (node --test)
+    deps: [install]
+    cmds:
+      - npm run test:unit
+
+  site:release:resolve:
+    desc: Resolve the stable release and write the release data (needs network)
+    deps: [install]
+    cmds:
+      - npm run release:resolve
+
   site:e2e:install:
     desc: Install Playwright Chromium browser
     deps: [install]
@@ -136,8 +148,9 @@ tasks:
       - task: site:audit
 
   test:
-    desc: Run website smoke E2E tests
+    desc: Run the unit tests and the website smoke E2E tests
     cmds:
+      - task: site:test:unit
       - task: site:e2e:smoke
 
   check:

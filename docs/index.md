@@ -33,11 +33,22 @@ plugin's own handler pages straight from the plugin repository.</span>
 
 </div>
 
+## Start here
+
+- **[Choose your path](/docs/getting-started)**: the demo, the development
+  environment, a self-hosted evaluation or a production deployment, and where
+  each next step is documented: inventory, secrets, a first flow, upgrades,
+  backups, removal and support.
+- **[Releases](/docs/releases)**: the current stable release, prereleases and
+  the matching demo.
+- **[Compatibility](/docs/compatibility)**: the plugin releases and package
+  versions each stable release was built and tested with.
+
 ## Quick Start
 
 The fastest way to try Hegemony is the local demo. One command starts the
 platform on your machine next to a small lab of simulated routers and
-servers. The command and the requirements are in
+servers. The command, the requirements and a preflight check are in
 [Try the demo](/#try-the-demo) on the home page.
 
 The UI then runs at `http://localhost:8080`. Log in as `noc` with the
@@ -45,6 +56,11 @@ password the installer prints.
 
 ## Learn more
 
-- [Architecture & System Design](https://github.com/hegemony-sh/hegemony/blob/main/docs/architecture/overview.md)
-- [Feature Guides](https://github.com/hegemony-sh/hegemony/tree/main/docs/features)
+<div v-if="platformDocsSynced">
+
+- [Architecture Overview](/docs/platform/architecture/overview)
+- [Production Hardening](/docs/platform/deployment/production-hardening)
+
+</div>
+
 - [Contributing Guide](https://github.com/hegemony-sh/hegemony/blob/main/CONTRIBUTING.md)

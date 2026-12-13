@@ -1,0 +1,13 @@
+{
+ "tag_name": "v0.62.1",
+ "draft": false,
+ "prerelease": false,
+ "published_at": "2026-12-13T00:25:39Z",
+ "html_url": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/tag/v0.62.1",
+ "assets": [
+  {
+   "name": "SHA256SUMS",
+   "browser_download_url": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.62.1/SHA256SUMS"
+  }
+ ]
+}

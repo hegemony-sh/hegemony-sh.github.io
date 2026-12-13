@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "platform": {
+    "version": "1.0.3",
+    "images": {
+      "api": "ghcr.io/hegemony-sh/hegemony/api:1.0.3",
+      "worker": "ghcr.io/hegemony-sh/hegemony/worker:1.0.3",
+      "scheduler": "ghcr.io/hegemony-sh/hegemony/scheduler:1.0.3",
+      "ui": "ghcr.io/hegemony-sh/hegemony/ui:1.0.3",
+      "egress-nflog": "ghcr.io/hegemony-sh/hegemony/egress-nflog:1.0.3"
+    }
+  },
+  "sdks": {
+    "hegemony-inventory-sdk": "0.6.3",
+    "hegemony-notification-sdk": "0.3.5",
+    "hegemony-secret-sdk": "0.3.8",
+    "hegemony-step-sdk": "1.1.1"
+  },
+  "plugins": [
+    {
+      "repo": "hegemony-inventory-plugins",
+      "tag": "v0.6.3",
+      "commit": "c9fadd540ec7c1e3545935e2ff9b32ea838ab882",
+      "packages": [
+        {
+          "name": "hegemony-inventory-git",
+          "version": "0.6.3",
+          "wheel": "https://github.com/hegemony-sh/hegemony-inventory-plugins/releases/download/v0.6.3/hegemony_inventory_git-0.6.3-py3-none-any.whl",
+          "sha256": "882a127e9c5faab6ea21876ccd55984c7cb9bf1870038824f471b0cf54629f1a"
+        },
+        {
+          "name": "hegemony-inventory-netbox",
+          "version": "0.6.3",
+          "wheel": "https://github.com/hegemony-sh/hegemony-inventory-plugins/releases/download/v0.6.3/hegemony_inventory_netbox-0.6.3-py3-none-any.whl",
+          "sha256": "331633fffd4d41bbc02bad049403f7285df7793404c53ba8e7d938b75a25a373"
+        }
+      ]
+    },
+    {
+      "repo": "hegemony-notification-plugins",
+      "tag": "v0.3.5",
+      "commit": "e77fcc234b88b19b6f9bde712b74be3c1d4d0fb8",
+      "packages": [
+        {
+          "name": "hegemony-notification-core-transports",
+          "version": "0.3.5",
+          "wheel": "https://github.com/hegemony-sh/hegemony-notification-plugins/releases/download/v0.3.5/hegemony_notification_core_transports-0.3.5-py3-none-any.whl",
+          "sha256": "07e1b645107f0271aca14c838b0cd4189e1d61cd62ac10260fd61336ef1b7a19"
+        },
+        {
+          "name": "hegemony-notification-shoutrrr-presets",
+          "version": "0.3.5",
+          "wheel": "https://github.com/hegemony-sh/hegemony-notification-plugins/releases/download/v0.3.5/hegemony_notification_shoutrrr_presets-0.3.5-py3-none-any.whl",
+          "sha256": "f69e4f99845694a2917f0495d112e1c193772434f8f63b2c3e4e3c7cfcbf9dfc"
+        },
+        {
+          "name": "hegemony-notification-webhook-presets",
+          "version": "0.3.5",
+          "wheel": "https://github.com/hegemony-sh/hegemony-notification-plugins/releases/download/v0.3.5/hegemony_notification_webhook_presets-0.3.5-py3-none-any.whl",
+          "sha256": "bf4b2dcbdd946ad569fc08647893c391f2c83ee403f2e9070025a623506d3b24"
+        }
+      ]
+    },
+    {
+      "repo": "hegemony-secret-plugins",
+      "tag": "v0.3.8",
+      "commit": "b5534d0fec21ddc2163fcaeee64344dfa6714fab",
+      "packages": [
+        {
+          "name": "hegemony-secret-1password",
+          "version": "0.3.8",
+          "wheel": "https://github.com/hegemony-sh/hegemony-secret-plugins/releases/download/v0.3.8/hegemony_secret_1password-0.3.8-py3-none-any.whl",
+          "sha256": "42e6997234e615241b1d1ac1ff07088283ba18f83dc0ddb47598d1006ebaf430"
+        },
+        {
+          "name": "hegemony-secret-vault",
+          "version": "0.3.8",
+          "wheel": "https://github.com/hegemony-sh/hegemony-secret-plugins/releases/download/v0.3.8/hegemony_secret_vault-0.3.8-py3-none-any.whl",
+          "sha256": "3d09ca238e7fba6837e935d144d6f179382049b8b8639910a79b6ff32d56c856"
+        }
+      ]
+    },
+    {
+      "repo": "hegemony-step-plugins",
+      "tag": "v0.59.2",
+      "commit": "143f89c3c41830b06cadb0d4262169ad68c973ab",
+      "packages": [
+        {
+          "name": "hegemony-probe-net",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_probe_net-0.59.2-py3-none-any.whl",
+          "sha256": "4f39bf399f223aef56768c7e14902f35a0b5da83ea7586c5444c7759bff917ea"
+        },
+        {
+          "name": "hegemony-steps-ansible",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_ansible-0.59.2-py3-none-any.whl",
+          "sha256": "8cc90ae92a4da541024e006560a05fb2e4ac7fe371f1b86a143f50d926bb2d4b"
+        },
+        {
+          "name": "hegemony-steps-container",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_container-0.59.2-py3-none-any.whl",
+          "sha256": "19583a0a0cab0e629c771c9d7005f10502aaf572716757c8d1a7c576a5ad83c8"
+        },
+        {
+          "name": "hegemony-steps-evidence",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_evidence-0.59.2-py3-none-any.whl",
+          "sha256": "1834f454e4a03d4f37d7ce28101e3e879cc639bab0ea42d55a531d8d02bffc00"
+        },
+        {
+          "name": "hegemony-steps-flow",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_flow-0.59.2-py3-none-any.whl",
+          "sha256": "644454979e145cd57688e650cfa126dab4f14db5b9ed08ae958bfd650f83bf1b"
+        },
+        {
+          "name": "hegemony-steps-general",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_general-0.59.2-py3-none-any.whl",
+          "sha256": "d048f412d905e7469d1c30b399499b06c79a781f06b82bb04e6835e1592e622e"
+        },
+        {
+          "name": "hegemony-steps-git",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_git-0.59.2-py3-none-any.whl",
+          "sha256": "61a21aa75b779a87694da8b49b9ac8939f93a9ef9d2ad806777560662ab32fc0"
+        },
+        {
+          "name": "hegemony-steps-http",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_http-0.59.2-py3-none-any.whl",
+          "sha256": "970cab9080bf222c61d3ae48bc0679a89c22bdf832526dfcecf3143520d482b8"
+        },
+        {
+          "name": "hegemony-steps-inventory",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_inventory-0.59.2-py3-none-any.whl",
+          "sha256": "ca96196595d23105bc5287f0d35aa2749d6ef393219ef18326725c0028907cad"
+        },
+        {
+          "name": "hegemony-steps-monitor",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_monitor-0.59.2-py3-none-any.whl",
+          "sha256": "1755ec6eb83a10b772403547e0c39080f7205b6fbabe571830bb07e5f40efa0d"
+        },
+        {
+          "name": "hegemony-steps-netbox",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_netbox-0.59.2-py3-none-any.whl",
+          "sha256": "f2188d82676d735244d2bb5bd1a34087a16f51f2e9bd2ee3895e0868a1fc8393"
+        },
+        {
+          "name": "hegemony-steps-netcli",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_netcli-0.59.2-py3-none-any.whl",
+          "sha256": "d2a84bbb8f2f06f4d64c4ee91039824e9e0f00cc01bae9363c0208dd17260de0"
+        },
+        {
+          "name": "hegemony-steps-netconf",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_netconf-0.59.2-py3-none-any.whl",
+          "sha256": "351f1335d463748b41b388166169c05226b1e4ad13218d35b9b382835f841144"
+        },
+        {
+          "name": "hegemony-steps-probe",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_probe-0.59.2-py3-none-any.whl",
+          "sha256": "bd16c2fb566dd0058d6fc6b9f2eb18c5949a60eb853ea9391f7076c0a0470056"
+        },
+        {
+          "name": "hegemony-steps-secret",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_secret-0.59.2-py3-none-any.whl",
+          "sha256": "4834eb023120f5f529cbb13f8b1a61af77f167f723ea52cd304ce5ecec169211"
+        },
+        {
+          "name": "hegemony-steps-shell",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_shell-0.59.2-py3-none-any.whl",
+          "sha256": "d61b4bd20745dc919ef613afeea9520f789f9d58ffebfdd2aaf630aedaca2591"
+        },
+        {
+          "name": "hegemony-steps-tf",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_steps_tf-0.59.2-py3-none-any.whl",
+          "sha256": "26de5a0498c960155a36671daec4b8f374c825cb1671597e5a63eaf9072549d2"
+        },
+        {
+          "name": "hegemony-transport-asyncssh",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_transport_asyncssh-0.59.2-py3-none-any.whl",
+          "sha256": "609d34c25c218aec2c9091448d28c905ba5e9fae1e74ceb538b484f6e4ecdedb"
+        },
+        {
+          "name": "hegemony-transport-netmiko",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_transport_netmiko-0.59.2-py3-none-any.whl",
+          "sha256": "921df20df1aabf72a8554c051bd7501da32986655c2a242adca6d79f7b4a7cda"
+        },
+        {
+          "name": "hegemony-transport-scrapli",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_transport_scrapli-0.59.2-py3-none-any.whl",
+          "sha256": "ba920d61ac98d4b006d75fb5c8393df9cf7fa6e23b87b12d8d0e60353bf214d8"
+        },
+        {
+          "name": "hegemony-transport-support",
+          "version": "0.59.2",
+          "wheel": "https://github.com/hegemony-sh/hegemony-step-plugins/releases/download/v0.59.2/hegemony_transport_support-0.59.2-py3-none-any.whl",
+          "sha256": "172bca8611429156d635f97e6102c64f3af8c7b62dd6777e61823e0e805a9a99"
+        }
+      ]
+    }
+  ]
+}

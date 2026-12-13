@@ -1,0 +1,280 @@
+version = 1
+
+[[package]]
+name = "hegemony"
+version = "1.0.3"
+source = { virtual = "." }
+dependencies = [
+    { name = "hegemony-inventory-sdk" },
+    { name = "hegemony-step-sdk" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-exporter-otlp" },
+    { name = "opentelemetry-instrumentation-logging" },
+    { name = "opentelemetry-sdk" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "python-json-logger" },
+]
+
+[[package]]
+name = "hegemony-inventory-netbox"
+version = "0.6.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-inventory-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-inventory-sdk"
+version = "0.6.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[[package]]
+name = "hegemony-notification-core-transports"
+version = "0.3.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiosmtplib" },
+    { name = "hegemony-notification-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-notification-sdk"
+version = "0.3.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[[package]]
+name = "hegemony-probe-net"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-registry"
+version = "0.1.0"
+source = { editable = "extensions/registry" }
+dependencies = [
+    { name = "httpx" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "pyjwt", extra = ["crypto"] },
+]
+
+[[package]]
+name = "hegemony-secret-sdk"
+version = "0.3.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[[package]]
+name = "hegemony-secret-vault"
+version = "0.3.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-secret-sdk" },
+    { name = "hvac" },
+]
+
+[[package]]
+name = "hegemony-step-sdk"
+version = "1.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[[package]]
+name = "hegemony-steps-ansible"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-steps-container" },
+]
+
+[[package]]
+name = "hegemony-steps-container"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-evidence"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-flow"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-general"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-git"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-steps-container" },
+]
+
+[[package]]
+name = "hegemony-steps-http"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-inventory"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+]
+
+[[package]]
+name = "hegemony-steps-monitor"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+]
+
+[[package]]
+name = "hegemony-steps-netbox"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-steps-http" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-netcli"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+]
+
+[[package]]
+name = "hegemony-steps-netconf"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+]
+
+[[package]]
+name = "hegemony-steps-probe"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cryptography" },
+    { name = "dnspython" },
+    { name = "hegemony-step-sdk" },
+    { name = "httpx" },
+    { name = "pysnmp" },
+]
+
+[[package]]
+name = "hegemony-steps-secret"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+]
+
+[[package]]
+name = "hegemony-steps-shell"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "jinja2" },
+]
+
+[[package]]
+name = "hegemony-steps-tf"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-steps-container" },
+]
+
+[[package]]
+name = "hegemony-transport-asyncssh"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asyncssh" },
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-transport-support" },
+]
+
+[[package]]
+name = "hegemony-transport-netmiko"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-transport-support" },
+    { name = "netmiko" },
+    { name = "paramiko" },
+]
+
+[[package]]
+name = "hegemony-transport-scrapli"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+    { name = "hegemony-transport-support" },
+    { name = "scrapli", extra = ["asyncssh"] },
+]
+
+[[package]]
+name = "hegemony-transport-support"
+version = "0.59.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "hegemony-step-sdk" },
+]

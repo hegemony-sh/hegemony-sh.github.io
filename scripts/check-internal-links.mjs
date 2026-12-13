@@ -12,10 +12,10 @@ const skippedProtocols = ["http:", "https:", "mailto:", "tel:", "data:", "javasc
 // documentation-system design record) - those alternates 404 by design.
 const skippedPathPrefixes = ["/cs/docs/platform/", "/cs/docs/plugins/"];
 // The platform documentation and the API reference exist only when
-// scripts/sync-platform-docs.mjs ran before the build (deploys always sync;
-// pull request builds cannot, because the platform checkout needs
-// credentials that fork PRs do not get). An unsynced build intentionally
-// lacks those trees, so links into them are skipped rather than failed.
+// scripts/sync-platform-docs.mjs ran before the build (the deploy workflow
+// syncs on every run, pull requests included; a plain local checkout does
+// not). An unsynced build intentionally lacks those trees, so links into
+// them are skipped rather than failed.
 const syncOnlyPathPrefixes = ["/docs/platform/", "/api/"];
 // Same idea for the plugin documentation, synced by its own script from the
 // step-plugin repository - checked independently of the platform sync.

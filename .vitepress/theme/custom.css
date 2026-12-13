@@ -810,3 +810,46 @@ html[lang="cs-CZ"] .VPNavScreenTranslations {
 .shot--feature {
   margin-bottom: 20px;
 }
+
+/* Which release a documentation page documents (DocsVersionBanner.vue). */
+.docs-version-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.docs-version-banner--development {
+  border-color: var(--vp-c-warning-2);
+  background-color: var(--vp-c-warning-soft);
+}
+
+.docs-version-banner a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+}
+
+/* Generated release and compatibility data (ReleaseChannels.vue,
+   CompatibilityMatrix.vue). */
+.release-data__muted {
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .release-data__note {
+  margin: 4px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.vp-doc .release-data th[scope="row"] {
+  text-align: left;
+  white-space: nowrap;
+}
