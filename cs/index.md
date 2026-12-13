@@ -122,12 +122,13 @@ kontrolním součtům vydání:
 ```sh
 curl -fsSLO https://github.com/hegemony-sh/hegemony-demo/releases/latest/download/install.sh
 curl -fsSLO https://github.com/hegemony-sh/hegemony-demo/releases/latest/download/SHA256SUMS
-# V macOS: shasum -a 256 -c SHA256SUMS && sh install.sh --help
-sha256sum -c SHA256SUMS && sh install.sh --help
+# V macOS: shasum -a 256 -c SHA256SUMS && less install.sh
+sha256sum -c SHA256SUMS && less install.sh
 ```
 
-Oba soubory pocházejí ze stejného vydání na GitHubu a nic se nespustí,
-dokud kontrola neprojde. Až instalátor přečtete, spusťte `sh install.sh`.
+Oba soubory pocházejí ze stejného vydání na GitHubu a instalátor se otevře
+ke čtení, jen pokud kontrola projde. Až ho přečtete, spusťte `sh install.sh`
+(s `--help` nejdřív uvidíte jeho volby).
 
 <p class="demo-note">Demo vygeneruje na vašem počítači jedno heslo pro
 všechny své uživatele. Je určené jen pro lokální vyzkoušení — stack nikdy
