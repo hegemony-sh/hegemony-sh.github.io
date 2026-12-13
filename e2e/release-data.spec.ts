@@ -85,7 +85,8 @@ test.describe("Release data @smoke", () => {
     await Promise.all([
       ...compatibility.plugins.flatMap((plugin) => [
         expect(matrix.getByRole("heading", { name: plugin.repo.split("/").pop() })).toBeVisible(),
-        expect(matrix.getByRole("link", { name: plugin.tag, exact: true })).toBeVisible(),
+        // By URL: two plugin repositories can release the same tag.
+        expect(matrix.locator(`a[href="${plugin.release}"]`)).toContainText(plugin.tag),
       ]),
       ...compatibility.sdks.map((sdk) =>
         expect(matrix.getByRole("link", { name: sdk.name })).toBeVisible(),

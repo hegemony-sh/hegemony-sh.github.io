@@ -26,7 +26,7 @@ import {
   buildUnpinned,
   compareVersions,
   isStableRelease,
-  latestDemoRelease,
+  installerDemoRelease,
   latestStable,
   matchDemoRelease,
   parseDemoTag,
@@ -50,6 +50,7 @@ const MANIFEST = "github.com_hegemony-sh_hegemony_releases_download_v1.0.3_hegem
 const PYPROJECT = "raw.githubusercontent.com_hegemony-sh_hegemony_v1.0.3_pyproject.toml";
 // The hegemony-* packages of the v1.0.3 uv.lock (name, version, source and
 // runtime dependencies), trimmed from the full lock file.
+const DEMO_LATEST = "api.github.com_repos_hegemony-sh_hegemony-demo_releases_latest";
 const UV_LOCK = "raw.githubusercontent.com_hegemony-sh_hegemony_v1.0.3_uv.lock";
 
 const release = (tag, extra = {}) => ({
@@ -92,6 +93,9 @@ describe("stable release selection", () => {
     assert.equal(isStableRelease(release("v2.0.0-rc.1")), false);
     assert.equal(isStableRelease(release("nightly")), false);
     assert.equal(isStableRelease(release("v2.0.0")), true);
+    // Exactly vX.Y.Z: build metadata or a missing "v" is not the release tag.
+    assert.equal(isStableRelease(release("v2.0.0+build.1")), false);
+    assert.equal(isStableRelease(release("2.0.0")), false);
     const releases = [
       release("v1.0.3"),
       release("v2.0.0", { draft: true }),
@@ -135,7 +139,19 @@ describe("demo matching", () => {
     assert.equal(matchDemoRelease(releases, "1.0.1").tag_name, "v1.0.1+demo.2");
     assert.equal(matchDemoRelease(releases, "1.0.3").tag_name, "v1.0.3");
     assert.equal(matchDemoRelease(releases, "9.9.9"), null);
-    assert.equal(latestDemoRelease(releases).tag_name, "v1.0.3");
+  });
+
+  test("a demo tag for a candidate is never a stable demo, marked or not", () => {
+    const rc = { tag_name: "v2.0.0-rc.1", draft: false, prerelease: false };
+    assert.equal(matchDemoRelease([rc], "2.0.0-rc.1"), null);
+    assert.equal(installerDemoRelease(rc), null);
+  });
+
+  test("the installer is the release marked latest, not the highest version", () => {
+    const marked = { tag_name: "v1.0.2+demo.1", draft: false, prerelease: false };
+    assert.equal(installerDemoRelease(marked), marked);
+    assert.equal(installerDemoRelease(null), null);
+    assert.equal(installerDemoRelease({ ...marked, prerelease: true }), null);
   });
 
   test("platform.env values are read without a parser", () => {
@@ -161,6 +177,11 @@ describe("manifest and compatibility", () => {
 
   test("missing or mismatched manifest metadata is reported", () => {
     assert.match(validateManifest({ ...manifest, schema_version: 2 }, "1.0.3")[0], /schema/);
+    const noVersion = structuredClone(manifest);
+    noVersion.plugins[0].packages = [{}];
+    assert.deepEqual(validateManifest(noVersion, "1.0.3"), [
+      "plugins[0].packages[0] needs a name and a version",
+    ]);
     assert.match(validateManifest(manifest, "1.0.4").join(), /expected 1\.0\.4/);
     const noPackages = structuredClone(manifest);
     delete noPackages.plugins[0].packages;
@@ -399,6 +420,10 @@ describe("resolve-release.mjs end to end (offline)", () => {
         (item) => item.tag_name !== "v1.0.3",
       );
       writeFileSync(file, JSON.stringify(releases));
+      writeFileSync(
+        join(path, DEMO_LATEST),
+        JSON.stringify(releases.find((item) => item.tag_name === "v1.0.2")),
+      );
     });
     const result = run(dir);
     assert.equal(result.status, 0, result.stderr);

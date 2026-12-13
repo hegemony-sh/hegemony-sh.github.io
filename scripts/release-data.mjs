@@ -82,13 +82,14 @@ export function compareVersions(left, right) {
 
 /**
  * A stable release: published (not a draft), not marked as a prerelease,
- * and tagged vX.Y.Z with no prerelease part. A release whose tag says "rc"
- * but that someone forgot to mark as a prerelease does not count either.
+ * and tagged exactly vX.Y.Z: no prerelease part, no build metadata, no
+ * missing "v". A release whose tag says "rc" but that someone forgot to mark
+ * as a prerelease does not count either.
  */
 export function isStableRelease(release) {
   if (!release || release.draft || release.prerelease) return false;
   const version = parseVersion(release.tag_name);
-  return Boolean(version) && version.prerelease.length === 0;
+  return Boolean(version) && release.tag_name === `v${version.core}`;
 }
 
 /**
@@ -134,6 +135,12 @@ export function parseDemoTag(tag) {
   return { platform: match.groups.platform, fix: match.groups.n ? Number(match.groups.n) : 0 };
 }
 
+/** A stable demo release: published, not a prerelease, for a stable platform version. */
+function isStableDemoRelease(release) {
+  const tag = parseDemoTag(release?.tag_name);
+  return Boolean(tag) && !release.draft && !release.prerelease && !tag.platform.includes("-");
+}
+
 function compareDemoTags(a, b) {
   const left = parseDemoTag(a);
   const right = parseDemoTag(b);
@@ -144,9 +151,7 @@ function compareDemoTags(a, b) {
 export function matchDemoRelease(demoReleases, platformVersion) {
   const matching = demoReleases.filter(
     (release) =>
-      !release.draft &&
-      !release.prerelease &&
-      parseDemoTag(release.tag_name)?.platform === platformVersion,
+      isStableDemoRelease(release) && parseDemoTag(release.tag_name).platform === platformVersion,
   );
   if (matching.length === 0) return null;
   return matching.reduce((best, release) =>
@@ -154,15 +159,14 @@ export function matchDemoRelease(demoReleases, platformVersion) {
   );
 }
 
-/** The newest stable demo release of all: what /install.sh serves. */
-export function latestDemoRelease(demoReleases) {
-  const stable = demoReleases.filter(
-    (release) => !release.draft && !release.prerelease && parseDemoTag(release.tag_name),
-  );
-  if (stable.length === 0) return null;
-  return stable.reduce((best, release) =>
-    compareDemoTags(release.tag_name, best.tag_name) > 0 ? release : best,
-  );
+/**
+ * The release /install.sh serves: the deploy copies GitHub's "latest"
+ * release's installer, so this is that release when it is a stable demo
+ * release, else null. Never the highest version: the two differ while an
+ * older release holds the Latest mark.
+ */
+export function installerDemoRelease(latestRelease) {
+  return isStableDemoRelease(latestRelease) ? latestRelease : null;
 }
 
 /** KEY=value lines (platform.env), quotes stripped; comments ignored. */
@@ -268,6 +272,17 @@ export function validateManifest(manifest, expectedVersion) {
       }
       if (!Array.isArray(plugin?.packages)) {
         problems.push(`plugins[${index}] (${plugin?.repo ?? "?"}) has no packages list`);
+      } else {
+        for (const [n, pkg] of plugin.packages.entries()) {
+          if (
+            typeof pkg?.name !== "string" ||
+            !pkg.name ||
+            typeof pkg?.version !== "string" ||
+            !pkg.version
+          ) {
+            problems.push(`plugins[${index}].packages[${n}] needs a name and a version`);
+          }
+        }
       }
     }
   }

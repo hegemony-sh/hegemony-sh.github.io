@@ -54,7 +54,7 @@ import {
   buildCompatibility,
   buildUnpinned,
   isStableRelease,
-  latestDemoRelease,
+  installerDemoRelease,
   latestStable,
   matchDemoRelease,
   parseEnvFile,
@@ -187,7 +187,9 @@ async function resolveStable() {
 
 async function resolveDemo(platformVersion) {
   const releases = await releasesOf(DEMO_REPO);
-  const installer = latestDemoRelease(releases);
+  // What /install.sh serves: the deploy copies the "latest" release's file.
+  const installer = installerDemoRelease(await get(api(`repos/${DEMO_REPO}/releases/latest`)));
+  if (!installer) warn(`${DEMO_REPO} has no stable release marked latest`);
   const match = platformVersion ? matchDemoRelease(releases, platformVersion) : null;
   let inventory = null;
   if (match) {

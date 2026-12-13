@@ -123,12 +123,14 @@ Or download the installer, read it and check it against the release
 checksums before you run it:
 
 ```sh
-curl -fsSLO https://hegemony.sh/install.sh
+curl -fsSLO https://github.com/hegemony-sh/hegemony-demo/releases/latest/download/install.sh
 curl -fsSLO https://github.com/hegemony-sh/hegemony-demo/releases/latest/download/SHA256SUMS
-sha256sum -c SHA256SUMS   # on macOS: shasum -a 256 -c SHA256SUMS
-sh install.sh --help
-sh install.sh
+# On macOS: shasum -a 256 -c SHA256SUMS && sh install.sh --help
+sha256sum -c SHA256SUMS && sh install.sh --help
 ```
+
+Both files come from the same GitHub release, and nothing runs unless the
+check passes. Once you have read the installer, run `sh install.sh`.
 
 <p class="demo-note">The demo generates one password for all its users on
 your machine. It is for local evaluation only — never expose the stack to a
