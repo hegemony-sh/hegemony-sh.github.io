@@ -87,8 +87,11 @@ from a [stable release](/docs/releases):
   lists what to back up and the order to restore it in; adapt it to your
   stack. The platform configuration can also be exported to Git on a schedule
   ([Configuration Exchange](/docs/platform/guides/configuration-exchange)).
-- **Remove it**: stopping the Compose stack keeps its volumes; removing the
-  volumes deletes all data. The steps are in
+- **Remove it**: first revoke the API tokens and the credentials the instance
+  held for devices and secret stores
+  ([Taking an instance out of service](/docs/platform/operations/intended-use#taking-an-instance-out-of-service)).
+  Stopping the Compose stack keeps its volumes; removing the volumes deletes
+  all data. The steps are in
   [Removing Hegemony](/docs/platform/operations/removal).
 
 ## Get help

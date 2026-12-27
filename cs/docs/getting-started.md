@@ -96,8 +96,11 @@ Odkazované stránky jsou anglicky.
   přizpůsobte svému stacku. Konfiguraci platformy lze také podle plánu
   exportovat do Gitu
   ([Configuration Exchange](/docs/platform/guides/configuration-exchange)).
-- **Odstranění**: zastavení stacku Compose ponechá jeho svazky; odstranění
-  svazků smaže všechna data. Kroky popisuje
+- **Odstranění**: nejprve zneplatněte API tokeny a přihlašovací údaje
+  k zařízením a k úložištím tajemství, které instance používala
+  ([Taking an instance out of service](/docs/platform/operations/intended-use#taking-an-instance-out-of-service)).
+  Zastavení stacku Compose ponechá jeho svazky; odstranění svazků smaže
+  všechna data. Kroky popisuje
   [Removing Hegemony](/docs/platform/operations/removal).
 
 ## Pomoc
