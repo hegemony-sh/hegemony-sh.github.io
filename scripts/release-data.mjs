@@ -26,9 +26,9 @@ export const DEMO_INVENTORY_REPO = "hegemony-sh/hegemony-demo-inventory";
 export const STEP_PLUGINS_REPO = "hegemony-sh/hegemony-step-plugins";
 export const MANIFEST_ASSET = "hegemony-release.json";
 
-// Plugin repositories that publish packages for Hegemony but that no
-// platform release pins yet. They are listed as independently available,
-// with no compatibility statement.
+// Plugin repositories that publish packages for Hegemony but that a platform
+// release may not pin. Those the documented release does not pin are listed as
+// independently available, with no compatibility statement.
 export const UNPINNED_PLUGIN_REPOS = ["hegemony-sh/hegemony-audit-sink-plugins"];
 
 const SEMVER =
@@ -365,9 +365,9 @@ export function buildCompatibility({
   return { plugins, sdks, requirementsKnown };
 }
 
-/** Plugin repositories no platform release pins: listed, never vouched for. */
-export function buildUnpinned(latestPluginReleases) {
-  return UNPINNED_PLUGIN_REPOS.map((repo) => {
+/** Plugin repositories the documented release does not pin: listed, never vouched for. */
+export function buildUnpinned(latestPluginReleases, pinnedRepos) {
+  return UNPINNED_PLUGIN_REPOS.filter((repo) => !pinnedRepos.includes(repo)).map((repo) => {
     const latest = latestPluginReleases[repo] ?? null;
     return {
       repo,

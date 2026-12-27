@@ -293,9 +293,8 @@ describe("manifest and compatibility", () => {
   });
 
   test("unpinned plugin repositories carry no compatibility statement", () => {
-    const unpinned = buildUnpinned({
-      "hegemony-sh/hegemony-audit-sink-plugins": release("v0.1.0"),
-    });
+    const latest = { "hegemony-sh/hegemony-audit-sink-plugins": release("v0.1.0") };
+    const unpinned = buildUnpinned(latest, ["hegemony-sh/hegemony-step-plugins"]);
     assert.deepEqual(unpinned, [
       {
         repo: "hegemony-sh/hegemony-audit-sink-plugins",
@@ -305,6 +304,8 @@ describe("manifest and compatibility", () => {
         },
       },
     ]);
+    // Once a release pins the repository, it is listed with the pinned ones only.
+    assert.deepEqual(buildUnpinned(latest, ["hegemony-sh/hegemony-audit-sink-plugins"]), []);
   });
 });
 

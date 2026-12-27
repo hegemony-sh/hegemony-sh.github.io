@@ -370,7 +370,7 @@ async function main() {
       owner,
       latestPluginReleases: latest,
     });
-    data.unpinned = buildUnpinned(latest);
+    data.unpinned = buildUnpinned(latest, pinnedRepos);
     data.demo = await resolveDemo(version);
   }
 
