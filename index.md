@@ -36,7 +36,7 @@ features:
     details: Execute arbitrary tooling in isolated containers via container.run steps — mount workflow attachments without bespoke handlers.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>'
     title: Pluggable Inventory
-    details: Target devices from the built-in inventory, or add inventory provider plugins for external sources such as NetBox.
+    details: Target devices from the local inventory, NetBox or a Git repository, or add plugins for other sources.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>'
     title: Git-backed Workflow Definitions
     details: Version workflow definitions per repository — push, pull, or continuously sync individual workflows and their attachments with Git.
