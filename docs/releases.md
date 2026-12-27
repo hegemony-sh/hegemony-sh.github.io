@@ -30,7 +30,8 @@ included, also when you skip releases in between. Across a major version,
 upgrade to the newest release of your current major version first, then to the
 next one. The [Compatibility and Deprecation Policy](/docs/platform/operations/compatibility-policy)
 says what stays compatible and how much notice a deprecation gets. Read the
-release notes of every release you upgrade across.
+release notes of every release you upgrade across. The steps are in
+[Upgrading Hegemony](/docs/platform/operations/upgrading).
 
 To upgrade the demo, run its installer again.
 

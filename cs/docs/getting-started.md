@@ -54,11 +54,10 @@ Hegemony na vlastních laboratorních zařízeních spusťte vlastní Compose st
 platformy ze [stabilního vydání](/cs/docs/releases) a projděte tyto kroky
 (odkazované stránky jsou anglicky):
 
-1. **Spusťte platformu** z jejích produkčních souborů Compose, s výchozím
-   bodem `deploy/compose/.env.prod.example`. Příručka
-   [Production Hardening](/docs/platform/deployment/production-hardening)
-   uvádí každé nastavení, které je třeba změnit; před prvním spuštěním si
-   přečtěte její část o
+1. **Spusťte platformu** podle příručky
+   [Self-Hosted Evaluation](/docs/platform/deployment/evaluation): co potřebuje
+   hostitel, která nastavení vyplnit a jak se poprvé přihlásit. Před prvním
+   spuštěním si v příručce Production Hardening přečtěte část o
    [přihlašovacích údajích](/docs/platform/deployment/production-hardening#credentials).
 2. **Zkontrolujte verze**, které provozujete, podle
    [přehledu kompatibility](/cs/docs/compatibility): obrazy a balíčky pluginů
@@ -67,7 +66,8 @@ platformy ze [stabilního vydání](/cs/docs/releases) a projděte tyto kroky
    ([Devices](/docs/platform/guides/devices)) nebo připojte NetBox či
    repozitář Git ([Inventory Providers](/docs/platform/guides/inventory-providers)).
 4. **Nastavte úložiště tajemství**: přibalený OpenBao, HashiCorp Vault nebo
-   1Password ([Secrets Management](/docs/platform/features/secrets)).
+   jiné podporované úložiště
+   ([Secrets Management](/docs/platform/features/secrets)).
 5. **Spusťte první workflow jen pro čtení**: sestavte flow, které ze zařízení
    jen sbírá výstup, například `show version`
    ([Building Flows](/docs/platform/guides/flows),
@@ -83,20 +83,22 @@ Odkazované stránky jsou anglicky.
   [Threat Model](/docs/platform/architecture/threat-model).
 - **Meze použití**: [Intended Use and Limitations](/docs/platform/operations/intended-use).
 - **Plánování aktualizací**: v rámci jedné hlavní verze probíhá aktualizace na
-  místě včetně migrací; co zůstává kompatibilní, říká
-  [Compatibility and Deprecation Policy](/docs/platform/operations/compatibility-policy),
-  co se změnilo, popisují poznámky k vydání. Před aktualizací si je přečtěte
-  na [stránce vydání](/cs/docs/releases). Temporal má vlastní postup:
+  místě včetně migrací. Postup a co zkontrolovat u jednotlivých verzí popisuje
+  [Upgrading Hegemony](/docs/platform/operations/upgrading), co zůstává
+  kompatibilní, říká
+  [Compatibility and Deprecation Policy](/docs/platform/operations/compatibility-policy).
+  Přečtěte si i poznámky k vydání na
+  [stránce vydání](/cs/docs/releases). Temporal má vlastní postup:
   [Upgrading Temporal](/docs/platform/operations/temporal-upgrade).
 - **Zálohy**: platforma ukládá svůj stav v PostgreSQL, v úložišti objektů
-  a v úložišti tajemství. Pravidla zálohování úložiště objektů jsou v části
-  [Object store data and backups](/docs/platform/deployment/production-hardening#object-store-data-and-backups)
-  a konfiguraci platformy lze podle plánu exportovat do Gitu
+  a v úložišti tajemství. Co zálohovat a v jakém pořadí data obnovit, uvádí
+  [Backup and Restore](/docs/platform/operations/backup-and-restore); postup
+  přizpůsobte svému stacku. Konfiguraci platformy lze také podle plánu
+  exportovat do Gitu
   ([Configuration Exchange](/docs/platform/guides/configuration-exchange)).
-  Úplný postup zálohy a obnovy zatím sepsaný není.
 - **Odstranění**: zastavení stacku Compose ponechá jeho svazky; odstranění
-  svazků smaže všechna data. Postup odstranění produkční instalace zatím
-  sepsaný není.
+  svazků smaže všechna data. Kroky popisuje
+  [Removing Hegemony](/docs/platform/operations/removal).
 
 ## Pomoc
 

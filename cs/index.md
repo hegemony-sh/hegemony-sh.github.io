@@ -35,7 +35,7 @@ features:
     details: Libovolné nástroje můžete spouštět v izolovaných kontejnerech pomocí kroků container.run — s připojenými přílohami workflow, bez psaní vlastních handlerů.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>'
     title: Rozšiřitelný inventář
-    details: Cílová zařízení můžete brát z lokálního inventáře, nebo doinstalovat pluginy zdrojů inventáře pro externí systémy, jako je NetBox.
+    details: Cílová zařízení můžete brát z lokálního inventáře, z NetBoxu nebo z Git repozitáře, nebo doinstalovat pluginy pro další zdroje.
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>'
     title: Workflow v Gitu
     details: Definice workflow můžete verzovat v Git repozitářích — jednotlivá workflow i jejich přílohy lze pushovat, pullovat nebo průběžně synchronizovat.

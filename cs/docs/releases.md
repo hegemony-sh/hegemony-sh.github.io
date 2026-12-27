@@ -31,6 +31,8 @@ a teprve potom na další. Co zůstává kompatibilní a s jakým předstihem se
 ohlašuje ukončení podpory, říká
 [Compatibility and Deprecation Policy](/docs/platform/operations/compatibility-policy)
 (anglicky). Přečtěte si poznámky ke všem vydáním, přes která aktualizujete.
+Postup popisuje [Upgrading Hegemony](/docs/platform/operations/upgrading)
+(anglicky).
 
 Demo aktualizujete opětovným spuštěním jeho instalátoru.
 
