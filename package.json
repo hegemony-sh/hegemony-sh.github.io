@@ -28,13 +28,13 @@
     "verify": "npm run format:check && npm run test:unit && npm run lint && npm run lint:css && npm run lint:md && npm run typecheck && npm run typecheck:e2e && npm run docs:build && npm run linkcheck:internal"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "^26.1.1",
-    "asciinema-player": "3.10.0",
-    "markdownlint-cli2": "^0.24.0",
+    "asciinema-player": "3.19.0",
+    "markdownlint-cli2": "^0.25.0",
     "mermaid": "^11.17.2",
-    "oxfmt": "0.77.0",
-    "oxlint": "1.92.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "redoc": "^3.0.1",
     "stylelint": "^18.0.0",
     "stylelint-config-standard": "^41.0.0",
@@ -45,11 +45,11 @@
     "vue-tsc": "^3.3.3"
   },
   "overrides": {
-    "dompurify": "3.5.1",
-    "esbuild": "0.25.0",
-    "katex": "0.18.10",
-    "markdown-it": "15.0.3",
-    "re2js": "2.8.8",
+    "dompurify": "3.5.2",
+    "esbuild": "0.28.2",
+    "katex": "0.19.2",
+    "markdown-it": "15.2.1",
+    "re2js": "2.13.1",
     "smol-toml": "1.9.1",
     "vite": "6.4.6"
   },
